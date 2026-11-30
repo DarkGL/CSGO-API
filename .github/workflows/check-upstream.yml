@@ -6,7 +6,7 @@ name: Check upstream trackers
 # they differ. No checkout or npm install, so a run takes a few seconds.
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
