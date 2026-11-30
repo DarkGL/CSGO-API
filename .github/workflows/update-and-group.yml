@@ -3,6 +3,10 @@ name: Update and Group JSON API
 on:
   repository_dispatch:
     types: [game-images-updated]
+  # The fork does not receive upstream's repository_dispatch, so it also checks daily.
+  # update.js skips the work when the game manifest has not changed.
+  schedule:
+    - cron: "30 21 * * *"
   workflow_dispatch:
     inputs:
       force:
