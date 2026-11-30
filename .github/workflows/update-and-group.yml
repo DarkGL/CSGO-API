@@ -3,10 +3,11 @@ name: Update and Group JSON API
 on:
   repository_dispatch:
     types: [game-images-updated]
-  # The fork does not receive upstream's repository_dispatch, so it also checks daily.
-  # update.js skips the work when the game manifest has not changed.
+  # Upstream's chain (file tracker -> image tracker -> CSGO-API) dispatches only to
+  # ByMykel/CSGO-API, so the fork polls the same sources hourly instead.
+  # update.js exits early when the game manifest and images.json have not changed.
   schedule:
-    - cron: "30 21 * * *"
+    - cron: "15 * * * *"
   workflow_dispatch:
     inputs:
       force:
